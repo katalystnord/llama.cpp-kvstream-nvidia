@@ -1,3 +1,20 @@
+# llama.cpp-kvstream-nvidia
+
+KV streaming on NVIDIA cards with little memory. This is a fork of
+[RaymondHuang210129/llama.cpp-adaptive-kv-streaming](https://github.com/RaymondHuang210129/llama.cpp-adaptive-kv-streaming):
+the design and the CUDA implementation are Raymond Huang's. On top of it, `main` adds split attention (the CPU attends
+the oldest part of the cache in place while the GPU attends the rest) and a CPU attention path that makes it worthwhile.
+
+Status: `main` is his version of 2026-12-04 plus six patches. This combination has not been benchmarked yet; the
+published laptop results were measured on an earlier version.
+
+- Results and project page: <https://katalystnord.github.io/llama.cpp-kvstream/>
+- The AMD version: [llama.cpp-kvstream-amd](https://github.com/katalystnord/llama.cpp-kvstream-amd)
+
+Raymond Huang's README follows.
+
+---
+
 # Adaptive KV Cache Streaming V3.2 ("Oceanus")
 
 **Oceanus keeps long histories flowing through limited VRAM.**
