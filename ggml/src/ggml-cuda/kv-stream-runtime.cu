@@ -6,6 +6,11 @@ ggml_kv_mma_runtime_kernel_t ggml_cuda_kv_stream_mma_runtime_kernel(
         ggml_type, ggml_type, uint32_t, uint32_t, bool, bool) {
     return nullptr;
 }
+
+ggml_cuda_kv_mma_runtime_selection ggml_cuda_kv_stream_mma_runtime_select(
+        ggml_type, ggml_type, uint32_t, uint32_t, uint32_t, bool, bool, int, int) {
+    return {};
+}
 #elif !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA)
 // Reuse native compiled-pair admission even though the arithmetic reader supports more formats.
 ggml_kv_mma_runtime_kernel_t ggml_cuda_kv_stream_mma_runtime_kernel(

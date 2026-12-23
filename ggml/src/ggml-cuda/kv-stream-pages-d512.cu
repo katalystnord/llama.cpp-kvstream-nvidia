@@ -41,7 +41,7 @@ static __global__ void ggml_cuda_fattn_mma_role_pages(
 
 #if !defined(GGML_CUDA_NO_FA)
 static constexpr bool portable_pages_compiled() {
-#ifdef __CUDA_ARCH_LIST__
+#if defined(__CUDA_ARCH_LIST__) && !defined(GGML_CUDA_NO_KV_STREAM_D512)
     for (int arch : {__CUDA_ARCH_LIST__})
         if (arch == 750 || arch == 800 || arch == 860 || arch == 890 || arch == 1200) return true;
 #endif

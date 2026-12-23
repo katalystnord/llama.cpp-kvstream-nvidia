@@ -166,7 +166,7 @@ if (CUDAToolkit_FOUND)
         ggml_cuda_kv_stream_runtime_instances("${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}" SRCS)
         list(APPEND GGML_SOURCES_CUDA ${SRCS})
     else()
-        set_source_files_properties(kv-stream-runtime.cu PROPERTIES COMPILE_DEFINITIONS GGML_CUDA_NO_KV_STREAM_D512)
+        set_property(SOURCE kv-stream-runtime.cu kv-stream-pages-d512.cu APPEND PROPERTY COMPILE_DEFINITIONS GGML_CUDA_NO_KV_STREAM_D512)
     endif()
 
     include(${CMAKE_CURRENT_SOURCE_DIR}/ci-objects.cmake)
