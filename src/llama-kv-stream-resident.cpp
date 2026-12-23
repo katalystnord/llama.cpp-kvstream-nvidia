@@ -26,6 +26,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <limits>
+#include <map>
 #include <mutex>
 #include <thread>
 #include <unordered_set>
@@ -89,12 +90,17 @@ struct resident_split {
         std::vector<int64_t> samples;
         int64_t t_last = 0;      // start of the previous decode step, 0 after a step that was not one
     };
-    // The binding (and this object) is rebuilt at every KV layout change, so the tuner lives outside it.
-    static tuner_state & shared_tuner() {
-        static tuner_state state;
-        return state;
+    // The binding (and this object) is rebuilt at every KV layout change, so the tuner lives outside it: one per backend
+    // instance, which is one per context, so that a target and its draft (or two models) do not mix their timings.
+    static tuner_state & context_tuner(ggml_backend_t backend) {
+        static std::mutex mutex;
+        static std::map<ggml_backend_t, tuner_state> states;
+        std::lock_guard<std::mutex> lock(mutex);
+        return states[backend];
     }
-    tuner_state & tuner = shared_tuner();
+    tuner_state & tuner;
+
+    explicit resident_split(tuner_state & tuner) : tuner(tuner) {}
 
     ~resident_split() {
         {
@@ -125,7 +131,7 @@ struct resident_split {
             LLAMA_LOG_WARN("%s: split attention needs the backend's split ops, a host buffer type and head size 256; off\n", __func__);
             return {};
         }
-        auto result = std::make_unique<resident_split>();
+        auto result = std::make_unique<resident_split>(context_tuner(backend));
         result->fraction = fraction;
         result->tuner.on = tune;
         result->verify = verify;
