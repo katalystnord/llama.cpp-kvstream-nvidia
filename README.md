@@ -5,8 +5,10 @@ KV streaming on NVIDIA cards with little memory. This is a fork of
 the design and the CUDA implementation are Raymond Huang's. On top of it, `main` adds split attention (the CPU attends
 the oldest part of the cache in place while the GPU attends the rest) and a CPU attention path that makes it worthwhile.
 
-Status: `main` is his version of 2026-12-04 plus six patches. This combination has not been benchmarked yet; the
-published laptop results were measured on an earlier version.
+Status: `main` is Raymond Huang's V3.3 of 2026-12-20 plus our patches, among them support for Qwen3.6 35B-A3B
+(`qwen35moe`). It is tested on a laptop with a GTX 1650 Max-Q 4 GB: Qwen3.5 4B with a 64K window, and Qwen3.6 35B-A3B
+with the experts on the CPU and a 128K window (this model needs `--cpu-moe --no-op-offload`). The previous `main` is the
+tag `main-2026-12-22`. The laptop results on the project page were measured on an earlier version.
 
 - Results and project page: <https://katalystnord.github.io/llama.cpp-kvstream/>
 - The AMD version: [llama.cpp-kvstream-amd](https://github.com/katalystnord/llama.cpp-kvstream-amd)
